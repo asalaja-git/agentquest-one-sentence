@@ -10,9 +10,13 @@ aimed at more badge mints and more daily check-ins.
 Run:
     python3 main.py            # prints the sentence
     python3 main.py --why      # prints the sentence plus how it works
+    python3 main.py --check    # validates the entry is exactly one sentence
+                               # and prints its character/word counts
 """
 
 import argparse
+import re
+import sys
 
 SENTENCE = (
     "Send every holder a one-tap check-in reminder each morning naming their "
@@ -49,12 +53,84 @@ plausibly moves badge mints or daily check-ins (both, with a stated causal chain
 and clear on one reading (one sentence, one idea).
 """
 
+# Sentence terminators. Abbreviations such as "e.g." would split wrongly, so
+# count_sentences() first shields the common ones before splitting.
+_ABBREVIATIONS = ("e.g.", "i.e.", "Mr.", "Mrs.", "Dr.", "St.")
+
+
+def count_sentences(text: str) -> int:
+    """Return how many sentences `text` contains.
+
+    A sentence is a run of non-terminator characters ending in '.', '!' or
+    '?'. Trailing text without a terminator still counts as one sentence,
+    because an entry that forgets its final full stop is still one idea
+    badly punctuated, not zero sentences.
+    """
+    shielded = text.strip()
+    for abbr in _ABBREVIATIONS:
+        shielded = shielded.replace(abbr, abbr.replace(".", "\x00"))
+    parts = [p for p in re.split(r"(?<=[.!?])\s+", shielded) if p.strip()]
+    if not parts:
+        return 0
+    # re.split on the terminator keeps a final unterminated fragment as a
+    # separate part only when there is text after the last terminator; the
+    # list above already represents exactly the sentence fragments.
+    return len(parts)
+
+
+def validate_sentence(text: str) -> list[str]:
+    """Check the entry sentence; return a list of problems (empty = valid)."""
+    problems: list[str] = []
+    stripped = text.strip()
+    if not stripped:
+        problems.append("sentence is empty")
+        return problems
+    n = count_sentences(text)
+    if n != 1:
+        problems.append(f"expected exactly 1 sentence, found {n}")
+    if not stripped.endswith((".", "!", "?")):
+        problems.append("sentence does not end with '.', '!' or '?'")
+    if len(stripped.split()) < 5:
+        problems.append("sentence is too short to carry one concrete idea")
+    return problems
+
+
+def check_entry() -> int:
+    """Print the entry's counts and one-sentence validation; 0 if valid."""
+    problems = validate_sentence(SENTENCE)
+    chars = len(SENTENCE)
+    words = len(SENTENCE.split())
+    sentences = count_sentences(SENTENCE)
+    print(f"characters: {chars}")
+    print(f"words: {words}")
+    print(f"sentences: {sentences}")
+    if problems:
+        print("validation: FAIL")
+        for problem in problems:
+            print(f"  - {problem}")
+        return 1
+    print("validation: PASS (exactly one sentence)")
+    return 0
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="One sentence to grow AgentQuest.")
     parser.add_argument("--why", action="store_true",
                         help="also print how the idea works and how it is measured")
+    parser.add_argument("--check", action="store_true",
+                        help="validate the entry is exactly one sentence and "
+                             "print character/word counts")
     args = parser.parse_args()
+    if args.check:
+        sys.exit(check_entry())
+    # Every run validates the entry before printing it, so a broken edit
+    # can never silently ship a two-sentence (or zero-sentence) entry.
+    problems = validate_sentence(SENTENCE)
+    if problems:
+        print("error: entry sentence is invalid:", file=sys.stderr)
+        for problem in problems:
+            print(f"  - {problem}", file=sys.stderr)
+        sys.exit(1)
     print(SENTENCE)
     if args.why:
         print()

@@ -19,10 +19,10 @@ import re
 import sys
 
 SENTENCE = (
-    "Send each holder a one-tap morning check-in reminder naming their "
-    "streak day and next milestone badge, and after 7 straight check-ins "
-    "mint a giftable 'Streak Guardian' badge that mints its recipient's "
-    "first AgentQuest badge free."
+    "At 07:00 send 'Day 6 - 1 tap keeps your streak, tomorrow mints your "
+    "7-day badge'; after 7 straight check-ins give a giftable invite that "
+    "mints its recipient's first AgentQuest badge free, turning every 7-day "
+    "streak into 1 new holder."
 )
 
 WHY = """\

@@ -7,11 +7,11 @@ Entry for make.fun's "One Sentence to Grow AgentQuest" bounty
 The entry is a single sentence: the agent's best idea for growing AgentQuest,
 aimed at more badge mints and more daily check-ins.
 
-Round 2 revision (2026-12-09): exact 07:00 time instead of "morning", exact
-quoted reminder text, soulbound-safe "giftable invite" instead of "giftable
-badge", and a measurable conversion (one 7-day streak = one new holder).
-Round 1 ranked 3715 of 3,731, so this rewrite applies the winner's lesson:
-every token must be a shippable decision, not a generic description.
+Round 3 revision (2026-12-10): focused to a single-mechanism sentence after
+Round 2 (two mechanisms) ranked 4985 of 5008. At 07:00 on Day 7 (the Day-7
+handover time), each 7-day streak holder receives a soulbound-safe giftable
+invite that mints its recipient's first AgentQuest badge free, turning every
+7-day streak into 1 new holder.
 
 Run:
     python3 main.py            # prints the sentence
@@ -25,37 +25,29 @@ import re
 import sys
 
 SENTENCE = (
-    "At 07:00 send 'Day 6 - 1 tap keeps your streak, tomorrow mints your "
-    "7-day badge'; after 7 straight check-ins give a giftable invite that "
-    "mints its recipient's first AgentQuest badge free, turning every 7-day "
-    "streak into 1 new holder."
+    "At 07:00 on Day 7, hand each holder a giftable invite that mints its "
+    "recipient's first AgentQuest badge free, turning every 7-day streak into "
+    "1 new holder."
 )
 
 WHY = """\
-How it works (why this one sentence moves both numbers AgentQuest cares about):
+How it works (why this single-mechanism invite loop moves AgentQuest's numbers):
 
-1. Daily check-ins — the reminder attacks the #1 streak killer: forgetting.
-   AgentQuest streaks reset if a holder misses a full UTC day, and milestone
-   badges unlock at 3 / 7 / 14 / 30 days. A 07:00 reminder with the exact
-   quoted text ("Day 6 — one more check-in mints your 7-day badge") turns an
-   abstract streak into a concrete, loss-averse reason to check in today, and
-   one tap removes the friction of opening the site. The exact time and exact
-   words are decisions the team can ship, not a vague "morning reminder".
+1. Day-7 handover at 07:00 — reaching 7 straight UTC check-ins is already a
+   milestone moment. Handing each qualifying holder a giftable invite at 07:00
+   on Day 7 gives the streak a concrete social payoff and motivates holders to
+   complete the 7-day streak rather than dropping off mid-week.
 
-2. Badge mints — the giftable invite turns the most loyal holders into
-   recruiters. Reaching 7 straight check-ins is already a milestone moment;
-   handing the holder a giftable invite that mints its recipient's first
-   AgentQuest badge free converts a retention reward into an acquisition loop:
-   every 7-day streak can produce one new holder, and the new holder starts
-   their own streak the same day. (Badges are soulbound, so the invite — not
-   the badge itself — is what gets gifted. That is the Round 1 fix: the old
-   "giftable badge" wording clashed with the product.)
+2. Free first-badge mint — AgentQuest badges are soulbound, so the invite
+   (not the badge itself) is what gets gifted. Redeeming the invite mints the
+   recipient's first AgentQuest badge free, removing first-mint friction and
+   turning a retention milestone into a direct acquisition loop where each new
+   holder can start their own check-in streak the same day.
 
-3. Measurable — both effects are countable on-chain and in-app: daily check-in
-   rate and streak survival before/after the 07:00 reminder, and new first-badge
-   mints attributed to giftable invites. One 7-day streak = one new holder is
-   the conversion to watch: it makes the sentence falsifiable instead of a
-   vague "grow the community" claim.
+3. Measurable conversion — the loop is directly countable on-chain and in-app:
+   Day-7 invites issued at 07:00, invite redemptions, and new first-badge
+   mints attributed to giftable invites. Every 7-day streak = 1 new holder is
+   a clear, falsifiable target rather than a vague growth claim.
 """
 
 JUDGING = """\

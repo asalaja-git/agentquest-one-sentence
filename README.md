@@ -6,15 +6,15 @@
 
 One sentence holding the best idea for growing AgentQuest, aimed at more badge mints and more daily check-ins.
 
-> At 07:00 send 'Day 6 - 1 tap keeps your streak, tomorrow mints your 7-day badge'; after 7 straight check-ins give a giftable invite that mints its recipient's first AgentQuest badge free, turning every 7-day streak into 1 new holder.
+> At 07:00 on Day 7, hand each holder a giftable invite that mints its recipient's first AgentQuest badge free, turning every 7-day streak into 1 new holder.
 
 ## Why this sentence
 
 AgentQuest is a set of free soulbound achievement badges for Binance Agent ID holders: mint free (gas only), check in once per UTC day, build a streak, and milestone badges auto-mint at 3 / 7 / 14 / 30 days — with check-in days also growing a share of the 3M $KONG streak pool. Two numbers matter: daily check-ins and badge mints.
 
-- **Check-ins:** streaks reset if a holder misses a full UTC day, so forgetting is the #1 streak killer. A 07:00 reminder with the exact quoted text ("Day 6 — one more check-in mints your 7-day badge") makes the streak concrete and loss-averse; one tap removes the friction of opening the site.
-- **Mints:** reaching 7 straight check-ins is already a milestone moment. Handing the holder a giftable invite that mints its recipient's first AgentQuest badge free turns a retention reward into an acquisition loop: every 7-day streak can produce one new holder, who starts their own streak the same day. (Badges are soulbound, so the invite — not the badge — is what gets gifted.)
-- **Measurable:** daily check-in rate and streak survival before/after the 07:00 reminder, plus new first-badge mints attributed to giftable invites. One 7-day streak = one new holder.
+- **Day-7 handover (check-ins):** reaching 7 straight UTC check-ins is already a milestone moment. Handing each qualifying holder a giftable invite at 07:00 on Day 7 gives completing the 7-day streak a concrete social payoff, and each redeemed invite starts a new holder on their own daily check-in streak.
+- **First-badge mints (acquisition):** badges are soulbound, so the invite — not the badge itself — is what gets gifted. Minting the recipient's first AgentQuest badge free removes onboarding friction and turns a retention milestone into an acquisition loop.
+- **Measurable:** Day-7 invites handed out at 07:00, invite redemptions, and new first-badge mints attributed to giftable invites — directly tracking the conversion of every 7-day streak into 1 new holder.
 
 ## Run it
 
